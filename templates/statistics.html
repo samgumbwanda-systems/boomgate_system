@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-chart-bar"></i> Statistics</h2>
+        <div>
+            <a href="/admin/statistics?type=hourly" class="btn btn-primary {{ 'active' if stat_type == 'hourly' }}">Hourly</a>
+            <a href="/admin/statistics?type=daily" class="btn btn-primary {{ 'active' if stat_type == 'daily' }}">Daily</a>
+            <a href="/admin/statistics?type=monthly" class="btn btn-primary {{ 'active' if stat_type == 'monthly' }}">Monthly</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">
+                {% if stat_type == 'hourly' %}
+                    Hourly Statistics - Today
+                {% elif stat_type == 'daily' %}
+                    Daily Statistics - Current Month
+                {% else %}
+                    Monthly Statistics - Current Year
+                {% endif %}
+            </h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>
+                            {% if stat_type == 'hourly' %}Hour{% elif stat_type == 'daily' %}Date{% else %}Month{% endif %}
+                        </th>
+                        <th>Transactions</th>
+                        <th>Total Amount</th>
+                        <th>Average</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% set total_count = 0 %}
+                    {% set total_amount = 0 %}
+                    {% for stat in stats %}
+                        {% set total_count = total_count + stat.count %}
+                        {% set total_amount = total_amount + stat.amount %}
+                    <tr>
+                        <td>
+                            {% if stat_type == 'hourly' %}
+                                {{ stat.hour }}
+                            {% elif stat_type == 'daily' %}
+                                {{ stat.date|strftime('%b %d') }}
+                            {% else %}
+                                {{ stat.month }}
+                            {% endif %}
+                        </td>
+                        <td>{{ stat.count }}</td>
+                        <td>${{ "%.2f"|format(stat.amount) }}</td>
+                        <td>
+                            {% if stat.count > 0 %}
+                                ${{ "%.2f"|format(stat.amount / stat.count) }}
+                            {% else %}
+                                $0.00
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    <tr style="background: #f9f9f9; border-top: 2px solid #333;">
+                        <td><strong>TOTAL</strong></td>
+                        <td><strong>{{ total_count }}</strong></td>
+                        <td><strong>${{ "%.2f"|format(total_amount) }}</strong></td>
+                        <td>
+                            {% if total_count > 0 %}
+                                <strong>${{ "%.2f"|format(total_amount / total_count) }}</strong>
+                            {% else %}
+                                <strong>$0.00</strong>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button class="btn btn-primary" onclick="window.print()">
+            <i class="fas fa-print"></i> Print Statistics
+        </button>
+        <a href="/admin/dashboard" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

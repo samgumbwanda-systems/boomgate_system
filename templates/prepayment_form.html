@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Create Prepayment - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0"><i class="fas fa-wallet"></i> Create Prepayment</h3>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label for="vehicle_id" class="form-label">
+                                <i class="fas fa-car"></i> Vehicle
+                            </label>
+                            <select class="form-select form-select-lg" id="vehicle_id" name="vehicle_id" required>
+                                <option value="">-- Select Vehicle --</option>
+                                {% for vehicle in vehicles %}
+                                <option value="{{ vehicle.id }}">
+                                    {{ vehicle.registration_number }} ({{ vehicle.category.name }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="amount" class="form-label">
+                                <i class="fas fa-dollar-sign"></i> Prepayment Amount
+                            </label>
+                            <input type="number" class="form-control form-control-lg" id="amount" 
+                                   name="amount" placeholder="0.00" step="0.01" min="0" required>
+                            <small class="text-muted">Enter amount in dollars</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="payment_method" class="form-label">
+                                <i class="fas fa-credit-card"></i> Payment Method
+                            </label>
+                            <select class="form-select form-select-lg" id="payment_method" name="payment_method">
+                                <option value="cash">Cash</option>
+                                <option value="card">Card</option>
+                                <option value="mobile">Mobile Payment</option>
+                                <option value="check">Check</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-info btn-lg w-100 text-white">
+                            <i class="fas fa-plus-circle"></i> Create Prepayment
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="alert alert-success">
+                        <h6><i class="fas fa-info-circle"></i> About Prepayments</h6>
+                        <ul class="mb-0">
+                            <li>Prepaid amount is deducted from parking charges</li>
+                            <li>Balance can be used for multiple visits</li>
+                            <li>Excess balance is refundable</li>
+                            <li>Prepayments typically valid for 30 days</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

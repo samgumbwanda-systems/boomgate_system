@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Exit Vehicle - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0"><i class="fas fa-arrow-left"></i> Vehicle Exit</h3>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label for="ticket_number" class="form-label">
+                                <i class="fas fa-ticket-alt"></i> Ticket Number
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="ticket_number" 
+                                   name="ticket_number" placeholder="e.g., TK12345678" required autofocus>
+                            <small class="text-muted">Enter the ticket number from entry receipt</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="payment_method" class="form-label">
+                                <i class="fas fa-credit-card"></i> Payment Method
+                            </label>
+                            <select class="form-select form-select-lg" id="payment_method" name="payment_method">
+                                <option value="cash">Cash</option>
+                                <option value="card">Card</option>
+                                <option value="mobile">Mobile Payment</option>
+                                <option value="prepaid">Prepaid</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger btn-lg w-100">
+                            <i class="fas fa-check-circle"></i> Record Exit & Calculate Charges
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="alert alert-warning">
+                        <h6><i class="fas fa-clock"></i> Overtime Calculation</h6>
+                        <ul class="mb-0">
+                            <li>Vehicle duration is calculated from entry to exit</li>
+                            <li>Charges based on category rates</li>
+                            <li>Maximum hours: Full day rate applies after limit</li>
+                            <li>A receipt will be printed with charges</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

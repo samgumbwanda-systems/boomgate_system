@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4"><i class="fas fa-cog"></i> Admin Dashboard</h2>
+
+    <!-- System Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-users" style="color: #3498db;"></i>
+                <h5>Total Users</h5>
+                <p class="h3 mb-0">{{ stats.total_users }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-car" style="color: #27ae60;"></i>
+                <h5>Registered Vehicles</h5>
+                <p class="h3 mb-0">{{ stats.total_vehicles }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-list" style="color: #9b59b6;"></i>
+                <h5>Categories</h5>
+                <p class="h3 mb-0">{{ stats.total_categories }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-dollar-sign" style="color: #f39c12;"></i>
+                <h5>Today's Total</h5>
+                <p class="h3 mb-0">${{ "%.2f"|format(stats.today_amount) }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Features -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-users"></i> User Management</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/admin/users" class="btn btn-primary btn-lg w-100 mb-2">
+                        <i class="fas fa-user-edit"></i> Manage Users
+                    </a>
+                    <a href="/register" class="btn btn-outline-primary btn-lg w-100">
+                        <i class="fas fa-user-plus"></i> Create New User
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-cogs"></i> System Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/admin/categories" class="btn btn-danger btn-lg w-100 mb-2">
+                        <i class="fas fa-list-ul"></i> Manage Categories
+                    </a>
+                    <a href="/supervisor/vehicle/register" class="btn btn-outline-danger btn-lg w-100">
+                        <i class="fas fa-car-plus"></i> Register Vehicle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-file-pdf"></i> Reports</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/admin/day-end-report" class="btn btn-success btn-lg w-100 mb-2">
+                        <i class="fas fa-file-invoice-dollar"></i> Day-End Reports
+                    </a>
+                    <a href="/admin/reports?type=daily" class="btn btn-outline-success btn-lg w-100 mb-2">
+                        <i class="fas fa-calendar-day"></i> Daily Reports
+                    </a>
+                    <a href="/admin/reports?type=monthly" class="btn btn-outline-success btn-lg w-100">
+                        <i class="fas fa-calendar-alt"></i> Monthly Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Analytics</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/admin/statistics?type=hourly" class="btn btn-info btn-lg w-100 mb-2 text-white">
+                        <i class="fas fa-hourglass-half"></i> Hourly Stats
+                    </a>
+                    <a href="/admin/statistics?type=monthly" class="btn btn-outline-info btn-lg w-100">
+                        <i class="fas fa-chart-line"></i> Monthly Stats
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

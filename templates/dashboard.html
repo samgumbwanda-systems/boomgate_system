@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="user-info">
+        <h2><i class="fas fa-tachometer-alt"></i> Dashboard - {{ user.username }}</h2>
+        <p class="mb-0">Role: <span class="badge bg-light text-dark">{{ user.role.value.upper() }}</span></p>
+    </div>
+
+    <!-- Today's Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-car" style="color: #3498db;"></i>
+                <h5>Vehicles Today</h5>
+                <p class="h3 mb-0">{{ stats.total_vehicles }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-dollar-sign" style="color: #27ae60;"></i>
+                <h5>Total Amount</h5>
+                <p class="h3 mb-0">${{ "%.2f"|format(stats.total_amount) }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-exclamation-circle" style="color: #e74c3c;"></i>
+                <h5>Voids</h5>
+                <p class="h3 mb-0">${{ "%.2f"|format(stats.total_voids) }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-check-circle" style="color: #f39c12;"></i>
+                <h5>Net Amount</h5>
+                <p class="h3 mb-0">${{ "%.2f"|format(stats.net_amount) }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons Based on Role -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <a href="/entrance" class="btn btn-success btn-block d-block p-3 text-center mb-2">
+                <i class="fas fa-arrow-right fa-2x"></i>
+                <p class="mt-2 mb-0">Vehicle Entry</p>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="/exit" class="btn btn-danger btn-block d-block p-3 text-center mb-2">
+                <i class="fas fa-arrow-left fa-2x"></i>
+                <p class="mt-2 mb-0">Vehicle Exit</p>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="/void/create" class="btn btn-warning btn-block d-block p-3 text-center mb-2">
+                <i class="fas fa-exclamation-triangle fa-2x"></i>
+                <p class="mt-2 mb-0">Create Void</p>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="/prepayment/create" class="btn btn-info btn-block d-block p-3 text-center mb-2 text-white">
+                <i class="fas fa-wallet fa-2x"></i>
+                <p class="mt-2 mb-0">Prepayment</p>
+            </a>
+        </div>
+    </div>
+
+    {% if user.role.value in ['supervisor', 'admin'] %}
+    <!-- Supervisor/Admin Features -->
+    <div class="card mt-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-shield-alt"></i> Management Features</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <a href="/supervisor/dashboard" class="btn btn-primary btn-lg w-100 mb-2">
+                        <i class="fas fa-chart-line"></i> Supervisor Dashboard
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/supervisor/vehicle/register" class="btn btn-primary btn-lg w-100 mb-2">
+                        <i class="fas fa-plus-circle"></i> Register Vehicle
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/supervisor/daily-report" class="btn btn-primary btn-lg w-100 mb-2">
+                        <i class="fas fa-file-alt"></i> Daily Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.role.value == 'admin' %}
+    <!-- Admin Features -->
+    <div class="card mt-4">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="fas fa-cog"></i> Admin Features</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <a href="/admin/dashboard" class="btn btn-danger btn-lg w-100 mb-2">
+                        <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="/admin/users" class="btn btn-danger btn-lg w-100 mb-2">
+                        <i class="fas fa-users"></i> Manage Users
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="/admin/categories" class="btn btn-danger btn-lg w-100 mb-2">
+                        <i class="fas fa-list"></i> Categories
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="/admin/reports" class="btn btn-danger btn-lg w-100 mb-2">
+                        <i class="fas fa-file-pdf"></i> Reports
+                    </a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <a href="/admin/statistics" class="btn btn-outline-danger btn-lg w-100">
+                        <i class="fas fa-chart-bar"></i> Statistics
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.btn-block {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white !important;
+    transition: transform 0.3s ease;
+}
+
+.btn-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%) !important;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%) !important;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f39c12 0%, #d68910 100%) !important;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+}
+</style>
+{% endblock %}

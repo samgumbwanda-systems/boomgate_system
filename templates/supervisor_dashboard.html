@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Supervisor Dashboard - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4"><i class="fas fa-chart-line"></i> Supervisor Dashboard</h2>
+
+    <!-- Daily Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-car" style="color: #3498db;"></i>
+                <h5>Vehicles</h5>
+                <p class="h3 mb-0">{{ daily_stats.total_vehicles }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-dollar-sign" style="color: #27ae60;"></i>
+                <h5>Total</h5>
+                <p class="h3 mb-0">${{ "%.2f"|format(daily_stats.total_amount) }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-exclamation-circle" style="color: #e74c3c;"></i>
+                <h5>Voids</h5>
+                <p class="h3 mb-0">${{ "%.2f"|format(daily_stats.total_voids) }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <i class="fas fa-check-circle" style="color: #f39c12;"></i>
+                <h5>Net</h5>
+                <p class="h3 mb-0">${{ "%.2f"|format(daily_stats.net_amount) }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Voids -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0"><i class="fas fa-hourglass-half"></i> Pending Void Approvals ({{ pending_voids|length }})</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Void ID</th>
+                        <th>Ticket</th>
+                        <th>Reason</th>
+                        <th>Amount</th>
+                        <th>Created By</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if pending_voids %}
+                        {% for void in pending_voids %}
+                        <tr>
+                            <td><strong>{{ void.void_id }}</strong></td>
+                            <td>{{ void.ticket.ticket_number }}</td>
+                            <td>{{ void.reason[:50] }}...</td>
+                            <td>${{ "%.2f"|format(void.amount_voided) }}</td>
+                            <td>{{ void.created_by_user.username }}</td>
+                            <td>
+                                <form method="POST" action="/void/approve/{{ void.void_id }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No pending void approvals</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-plus-circle"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/supervisor/vehicle/register" class="btn btn-primary btn-lg w-100 mb-2">
+                        <i class="fas fa-car-plus"></i> Register Vehicle
+                    </a>
+                    <a href="/prepayment/create" class="btn btn-info btn-lg w-100 text-white">
+                        <i class="fas fa-wallet"></i> Create Prepayment
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-file-alt"></i> Reports</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/admin/day-end-report" class="btn btn-success btn-lg w-100 mb-2">
+                        <i class="fas fa-file-invoice-dollar"></i> Day-End Reports
+                    </a>
+                    <a href="/supervisor/daily-report" class="btn btn-outline-success btn-lg w-100">
+                        <i class="fas fa-calendar-day"></i> Today's Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

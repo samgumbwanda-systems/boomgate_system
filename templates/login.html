@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Boomgate{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="logo-section">
+        <i class="fas fa-gate"></i>
+        <h1>BOOMGATE</h1>
+        <p>Management System</p>
+    </div>
+
+    <div class="card">
+        <div class="card-body p-5">
+            <h3 class="card-title text-center mb-4">
+                <i class="fas fa-sign-in-alt"></i> Login to Your Account
+            </h3>
+
+            <form method="POST" action="/login">
+                <div class="mb-3">
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input type="text" class="form-control" id="username" name="username" 
+                           placeholder="Enter your username" required>
+                    <small class="text-muted">Default: <strong>admin</strong></small>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" class="form-control" id="password" name="password" 
+                           placeholder="Enter your password" required>
+                    <small class="text-muted">Default: <strong>admin123</strong></small>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                Don't have an account? 
+                <a href="/register" class="text-decoration-none">
+                    <strong>Register here</strong>
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <h6><i class="fas fa-info-circle"></i> Demo Credentials</h6>
+        <ul class="mb-0">
+            <li><strong>Admin:</strong> admin / admin123</li>
+            <li><strong>Demo User:</strong> testuser / test123</strong> (if registered)</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

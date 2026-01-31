@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Day-End Report{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-0"><i class="fas fa-file-invoice-dollar"></i> Day-End Report</h2>
+                </div>
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Date Selection Form -->
+    <div class="card mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Select Report Date</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" class="row g-3">
+                <div class="col-md-4">
+                    <label for="report_date" class="form-label">Report Date</label>
+                    <input type="date" class="form-control" id="report_date" name="report_date" 
+                           value="{{ selected_date.strftime('%Y-%m-%d') }}" max="{{ today.strftime('%Y-%m-%d') }}">
+                    <small class="text-muted">Select a past date to view transactions for that day</small>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search"></i> Generate Report
+                    </button>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="button" class="btn btn-secondary w-100" onclick="setToToday()">
+                        <i class="fas fa-calendar-today"></i> Today
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Report Summary -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">Report Summary - {{ report.date|strftime('%A, %B %d, %Y') }}</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="card text-center bg-light">
+                        <div class="card-body">
+                            <h3 class="text-primary">{{ report.total_vehicles }}</h3>
+                            <p class="text-muted mb-0">Total Vehicles</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-light">
+                        <div class="card-body">
+                            <h3 class="text-success">${{ "%.2f"|format(report.total_amount) }}</h3>
+                            <p class="text-muted mb-0">Total Amount</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-light">
+                        <div class="card-body">
+                            <h3 class="text-danger">${{ "%.2f"|format(report.total_voids) }}</h3>
+                            <p class="text-muted mb-0">Total Voids</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-light">
+                        <div class="card-body">
+                            <h3 class="text-warning">${{ "%.2f"|format(report.net_amount) }}</h3>
+                            <p class="text-muted mb-0">Net Amount</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="card mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0"><i class="fas fa-exchange-alt"></i> Transactions ({{ report.total_vehicles }})</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Vehicle</th>
+                            <th>Category</th>
+                            <th>Entry Time</th>
+                            <th>Exit Time</th>
+                            <th>Duration</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if report.transactions %}
+                            {% for transaction in report.transactions %}
+                            <tr>
+                                <td><code>{{ transaction.transaction_id }}</code></td>
+                                <td>{{ transaction.ticket.vehicle.registration_number }}</td>
+                                <td>{{ transaction.ticket.vehicle.category.name }}</td>
+                                <td>{{ transaction.ticket.entry_time|strftime('%H:%M:%S') }}</td>
+                                <td>
+                                    {% if transaction.ticket.exit_time %}
+                                        {{ transaction.ticket.exit_time|strftime('%H:%M:%S') }}
+                                    {% else %}
+                                        <span class="badge bg-warning">Active</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if transaction.ticket.duration_hours %}
+                                        {{ transaction.ticket.duration_hours }}h
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                                <td class="fw-bold text-success">${{ "%.2f"|format(transaction.amount) }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if transaction.payment_method == 'cash' %}bg-success
+                                        {% elif transaction.payment_method == 'card' %}bg-primary
+                                        {% elif transaction.payment_method == 'prepayment' %}bg-info
+                                        {% else %}bg-secondary{% endif %}">
+                                        {{ transaction.payment_method|upper }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    <i class="fas fa-inbox"></i> No transactions recorded for this date
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voids Table -->
+    {% if report.voids %}
+    <div class="card mb-4">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="fas fa-ban"></i> Approved Voids ({{ report.voids|length }})</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Void ID</th>
+                            <th>Transaction</th>
+                            <th>Reason</th>
+                            <th>Amount Voided</th>
+                            <th>Created By</th>
+                            <th>Approved By</th>
+                            <th>Approval Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for void in report.voids %}
+                        <tr>
+                            <td><code>{{ void.void_id }}</code></td>
+                            <td>{{ void.transaction.transaction_id if void.transaction else 'N/A' }}</td>
+                            <td>{{ void.reason }}</td>
+                            <td class="text-danger fw-bold">${{ "%.2f"|format(void.amount_voided) }}</td>
+                            <td>{{ void.creator.username if void.creator else 'Unknown' }}</td>
+                            <td>{{ void.approver.username if void.approver else 'Pending' }}</td>
+                            <td>{{ void.approval_time|strftime('%H:%M:%S') if void.approval_time else 'Pending' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Action Buttons -->
+    <div class="row mt-4 mb-4">
+        <div class="col-md-12">
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Report
+                </button>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function setToToday() {
+    document.getElementById('report_date').value = new Date().toISOString().split('T')[0];
+    document.querySelector('form').submit();
+}
+
+// Print styles
+@media print {
+    .btn, .card-header.bg-light, form { display: none; }
+    .card { page-break-inside: avoid; }
+    body { background-color: white; }
+}
+</script>
+{% endblock %}

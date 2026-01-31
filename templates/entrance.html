@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Vehicle Entrance - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0"><i class="fas fa-arrow-right"></i> Vehicle Entrance</h3>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label for="registration_number" class="form-label">
+                                <i class="fas fa-car"></i> Vehicle Registration Number
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="registration_number" 
+                                   name="registration_number" placeholder="e.g., ABC-1234" required autofocus>
+                            <small class="text-muted">Enter the vehicle plate number</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="category_id" class="form-label">
+                                <i class="fas fa-list"></i> Vehicle Category
+                            </label>
+                            <select class="form-select form-select-lg" id="category_id" name="category_id" required>
+                                <option value="">-- Select Category --</option>
+                                {% for category in categories %}
+                                <option value="{{ category.id }}">
+                                    {{ category.name }} - ${{ category.rate_per_hour }}/hr
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-check-circle"></i> Record Entry
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle"></i> Quick Info</h6>
+                        <ul class="mb-0">
+                            <li>Entry is recorded at <strong>current date/time</strong></li>
+                            <li>Charges are calculated at <strong>exit time</strong></li>
+                            <li>A ticket will be printed for the vehicle</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

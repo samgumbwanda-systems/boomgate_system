@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Category - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-edit"></i> Edit Category</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Category Name</label>
+                            <input type="text" class="form-control" id="name" name="name" 
+                                   value="{{ category.name }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="rate_per_hour" class="form-label">Rate per Hour ($)</label>
+                            <input type="number" class="form-control" id="rate_per_hour" 
+                                   name="rate_per_hour" step="0.01" min="0" 
+                                   value="{{ "%.2f"|format(category.rate_per_hour) }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="rate_per_day" class="form-label">Rate per Day ($)</label>
+                            <input type="number" class="form-control" id="rate_per_day" 
+                                   name="rate_per_day" step="0.01" min="0" 
+                                   value="{{ "%.2f"|format(category.rate_per_day) }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="max_hours" class="form-label">Max Hours (Before Full Day)</label>
+                            <input type="number" class="form-control" id="max_hours" 
+                                   name="max_hours" value="{{ category.max_hours }}" min="1" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <a href="/admin/categories" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

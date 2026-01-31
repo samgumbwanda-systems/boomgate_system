@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Boomgate{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-user-circle"></i> User Profile</h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <i class="fas fa-user-circle" style="font-size: 5rem; color: #3498db;"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6 class="text-muted text-uppercase">Username</h6>
+                                <p class="fs-5"><strong>{{ username }}</strong></p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-muted text-uppercase">Role</h6>
+                                <p class="fs-5">
+                                    {% if user_data.role == 'admin' %}
+                                        <span class="badge bg-danger">ADMIN</span>
+                                    {% elif user_data.role == 'operator' %}
+                                        <span class="badge bg-warning text-dark">OPERATOR</span>
+                                    {% else %}
+                                        <span class="badge bg-info">USER</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6 class="text-muted text-uppercase">Account Created</h6>
+                                <p class="fs-5"><strong>{{ user_data.created_at }}</strong></p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-muted text-uppercase">Last Login</h6>
+                                <p class="fs-5">
+                                    <strong>
+                                        {% if user_data.last_login %}
+                                            {{ user_data.last_login }}
+                                        {% else %}
+                                            This is your first login
+                                        {% endif %}
+                                    </strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="permissions-section mt-4">
+                        <h5><i class="fas fa-lock"></i> Permissions</h5>
+                        <div class="list-group">
+                            {% if user_data.role == 'admin' %}
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> View all users
+                                </div>
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> Manage user accounts
+                                </div>
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> System administration
+                                </div>
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> Full system access
+                                </div>
+                            {% elif user_data.role == 'operator' %}
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> Operate boomgate
+                                </div>
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> View gate logs
+                                </div>
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> View own profile
+                                </div>
+                            {% else %}
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> View own profile
+                                </div>
+                                <div class="list-group-item">
+                                    <i class="fas fa-check-circle text-success"></i> Basic access
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <a href="/dashboard" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                        <a href="/logout" class="btn btn-danger">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
